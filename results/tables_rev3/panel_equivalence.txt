@@ -1,0 +1,1 @@
+panel_rev2.pkl vs panel_rev3.pkl, columns used by aan_shuffle_rev3.py: shapes (3751258, 10) (3751258, 10); identical: {'y': True, 'rid': True, 'g': True, 't': True, 'fe_e': True, 'l_D': True, 'l_npap_lag': True, 'l_cumprev': True, 'exper': True, 'inst_share_e': True}

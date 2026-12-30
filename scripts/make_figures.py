@@ -1,6 +1,6 @@
 """Draws Figs. 1-6 of the manuscript from the tables written by aan_revision2.py and aan_shuffle_rev2.py.
 python make_figures.py <results_dir> [out_dir]
-<results_dir> must contain tables_rev3/, tables_rev3_epmc/, tables_rev3_use/ and tables_rev2/t_shuffle_stratified.csv."""
+<results_dir> must contain tables_rev3/, tables_rev3_epmc/ and tables_rev3_use/."""
 import sys, os, json
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt, networkx as nx
 
 RD = sys.argv[1] if len(sys.argv) > 1 else "."; OUT = sys.argv[2] if len(sys.argv) > 2 else "."
 os.makedirs(OUT, exist_ok=True)
-T = os.path.join(RD, "tables_rev3") + "/"; TE = os.path.join(RD, "tables_rev3_epmc") + "/"; TU = os.path.join(RD, "tables_rev3_use") + "/"; T2 = os.path.join(RD, "tables_rev2") + "/"
+T = os.path.join(RD, "tables_rev3") + "/"; TE = os.path.join(RD, "tables_rev3_epmc") + "/"; TU = os.path.join(RD, "tables_rev3_use") + "/"
 FAMS = ["LSTM", "GPT", "XGBoost", "ResNet", "U-Net", "AlphaFold", "VGG", "ViT"]
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7, "xtick.labelsize": 6.5,
                      "ytick.labelsize": 6.5, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
@@ -18,7 +18,7 @@ def save(fig, name): fig.savefig(os.path.join(OUT, name)); plt.close(fig); print
 S = json.load(open(T + "summary_strat.json"))
 
 # Fig. 1: coauthor exposure, placebo and permutation benchmarks
-t1 = pd.read_csv(T + "t1_contagion.csv"); ss = pd.read_csv(T2 + "t_shuffle_stratified.csv"); sf = pd.read_csv(T + "t_shuffle_feasible.csv")
+t1 = pd.read_csv(T + "t1_contagion.csv"); ss = pd.read_csv(T + "t_shuffle_stratified.csv"); sf = pd.read_csv(T + "t_shuffle_feasible.csv")
 obs = ss[ss.kind == "observed"].iloc[0]; ps = ss[ss.kind == "permuted"]; pfz = sf[sf.kind == "permuted"]
 def g(model, term, col="estimate"): return t1[(t1.model == model) & (t1.term == term)][col].values[0]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.8), layout="constrained", gridspec_kw={"width_ratios": [1.5, 1]})

@@ -46,7 +46,7 @@ for k in range(2, 26):
 ek = np.concatenate(I).astype(np.int64) * nR + np.concatenate(J); Y = np.concatenate(Y).astype(np.int32); del I, J
 oo = np.lexsort((Y, ek)); ek, Y = ek[oo], Y[oo]; first = np.r_[True, ek[1:] != ek[:-1]]
 E_i = (ek[first] // nR).astype(np.int32); E_j = (ek[first] % nR).astype(np.int32); E_y = Y[first]; del ek, Y, oo; gc.collect()
-df = pd.read_pickle(f"{CA}/panel_rev2.pkl")
+df = pd.read_pickle(f"{CA}/panel_rev3.pkl")   
 ds = df[["y", "rid", "fe_e", "l_D", "l_npap_lag", "l_cumprev", "exper", "inst_share_e"]].copy()
 qi, qg, qt = df.rid.values, df.g.values, df.t.values; del df; gc.collect()
 coad = [(adopt[E_i, g] == adopt[E_j, g]) & (adopt[E_j, g] < 9999) & (not NOMASK) for g in range(8)]

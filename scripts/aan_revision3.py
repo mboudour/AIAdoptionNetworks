@@ -490,10 +490,10 @@ if STAGE == "strat":
     sc = []
     for outc in ["cites_g", "cites_corpus", "cites_all"]:
         m = pf_.fepois(f"{outc} ~ T2+T3+T4+l_nauth | fyg", data=Pc, vcov={"CRV1": "pid"})
-        sc.append(tid(m, {"outcome": outc, "n_articles": int(Pc.pid.nunique())}))
+        sc.append(tid(m, {"outcome": outc, "n_articles": int(m._data.pid.nunique())}))   # distinct articles among the fitted rows
     Pp = Pc[Pc.cites_corpus > 0].copy(); Pp["share_g"] = Pp.cites_g / Pp.cites_corpus
     m = pf_.feols("share_g ~ T2+T3+T4+l_nauth | fyg", data=Pp, vcov={"CRV1": "pid"})
-    sc.append(tid(m, {"outcome": "share same-model among corpus citations", "n_articles": int(Pp.pid.nunique())}))
+    sc.append(tid(m, {"outcome": "share same-model among corpus citations", "n_articles": int(m._data.pid.nunique())}))
     save(pd.concat(sc), "t3d_source_citations")
     P.groupby("tier")[["cites_g", "cites_corpus", "cites_all"]].mean().to_csv(f"{OUT}/t_source_means_by_tier.csv")
     S["n_source_papers"] = int(len(P)); del P, Pp; gc.collect()

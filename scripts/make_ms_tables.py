@@ -1,5 +1,5 @@
 """Formats the tables of the manuscript (third revision) from the CSV outputs of aan_revision3.py and aan_shuffle_rev3.py.
-python make_ms_tables.py <results_dir> <out_dir> <aan_core.npz>   (results_dir holds tables_rev2/, tables_rev3*/ and use_classifier/)"""
+python make_ms_tables.py <results_dir> <out_dir> <aan_core.npz>   (results_dir holds tables_rev3*/ and use_classifier/)"""
 import sys, os, json
 import numpy as np, pandas as pd
 RD, OD = sys.argv[1], sys.argv[2]; os.makedirs(OD, exist_ok=True)
@@ -156,7 +156,7 @@ J("ed7", [["Family", "Variants searched", "Threshold year", "Event that sets the
 
 # ---------------- permutation benchmarks and chain diagnostics
 if not os.path.exists(f"{RD}/tables_rev3/t_shuffle_feasible_diagnostics.csv"): sys.exit("feasible chain outputs not found; tables other than ed8/shuffle3 written")
-st = pd.read_csv(f"{RD}/tables_rev2/t_shuffle_stratified.csv")          # stratified scheme: unchanged code and inputs
+st = pd.read_csv(f"{RD}/tables_rev3/t_shuffle_stratified.csv")
 fe = pd.read_csv(f"{RD}/tables_rev3/t_shuffle_feasible.csv")
 dg = pd.read_csv(f"{RD}/tables_rev3/t_shuffle_feasible_diagnostics.csv", index_col=0).iloc[:, 0]
 ob = st[st.kind == "observed"].iloc[0]; ps = st[st.kind == "permuted"]; pf_ = fe[fe.kind == "permuted"]
