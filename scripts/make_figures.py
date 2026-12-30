@@ -1,4 +1,4 @@
-"""Draws Figs. 1-6 of the manuscript from the tables written by aan_revision2.py and aan_shuffle_rev2.py.
+"""Draws Figs. 1-6 of the manuscript from the tables written by aan_revision3.py and aan_shuffle_rev3.py.
 python make_figures.py <results_dir> [out_dir]
 <results_dir> must contain tables_rev3/, tables_rev3_epmc/ and tables_rev3_use/."""
 import sys, os, json
@@ -33,8 +33,8 @@ ax.set_xlabel("Adopting coauthors before the year"); ax.set_ylabel("Change in pr
 ax.legend(loc="upper left", fontsize=6.2); ax.margins(x=0.08); letter(ax, "a", -0.14)
 ax = axs[1]; rng = np.random.default_rng(1)
 for j, b in enumerate(["E1", "E2", "E3"]):
-    ax.scatter(np.full(len(ps), j - 0.12) + rng.uniform(-0.06, 0.06, len(ps)), ps[b] * 100, s=3, color="#9a9a9a", alpha=0.5, lw=0, label="Stratified (999)" if j == 0 else None)
-    ax.scatter(np.full(len(pfz), j + 0.12) + rng.uniform(-0.06, 0.06, len(pfz)), pfz[b] * 100, s=3, color="#d17a22", alpha=0.5, lw=0, marker="s", label="Feasible-date chain (999)" if j == 0 else None)
+    ax.scatter(np.full(len(ps), j - 0.12) + rng.uniform(-0.06, 0.06, len(ps)), ps[b] * 100, s=3, color="#9a9a9a", alpha=0.5, lw=0, label="Masked stratified (999)" if j == 0 else None)
+    ax.scatter(np.full(len(pfz), j + 0.12) + rng.uniform(-0.06, 0.06, len(pfz)), pfz[b] * 100, s=3, color="#d17a22", alpha=0.5, lw=0, marker="s", label="Masked feasible-date chain (999)" if j == 0 else None)
     ax.scatter([j], [obs[b] * 100], s=28, color="#1f4e9a", zorder=3, label="Observed" if j == 0 else None)
 ax.set_xticks(range(3), ["1", "2", "3+"]); ax.set_xlabel("Adopting coauthors before the year"); ax.set_ylabel("Coauthor coefficient (pp)")
 ax.set_ylim(0, 14); ax.legend(loc="upper left", fontsize=6.2, markerscale=2); ax.margins(x=0.15); letter(ax, "b", -0.2)
@@ -109,7 +109,7 @@ save(fig, "fig5_quotient.png")
 
 # Fig. 6: alternative mention definitions
 du = pd.read_csv(TU + "t_definitions.csv"); d = pd.concat([pd.read_csv(T + "t_definitions.csv"), pd.read_csv(TE + "t_definitions.csv"), du[du.definition.str.startswith("classified")]])
-labs = {"main (full-text mention)": "Full text (main)", "release dates: AlphaFold2 2021, ChatGPT 2022": "Full text, later release years", "title or abstract mention": "Title or abstract",
+labs = {"main (full-text mention)": "Full text (main)", "release dates: AlphaFold2 2021, ChatGPT 2022": "Full text, later observation thresholds", "title or abstract mention": "Title or abstract",
         "Dimensions full-text mention, Europe PMC-covered articles": "Full text (Dimensions)", "Europe PMC open-access full text, any mention": "Full text (Europe PMC)",
         "Europe PMC open-access full text, Methods mention": "Methods section (Europe PMC)",
         "classified use of the model (rule-based)": "Rule-classified use report", "classified use, strict rule (own agent named)": "Use report, own agent named"}

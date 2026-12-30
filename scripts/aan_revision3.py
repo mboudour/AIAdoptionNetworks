@@ -294,7 +294,7 @@ if STAGE == "main":
     ent_ad = (adopt == entry[:, None]) & (adopt < 9999); post_ad = (adopt > entry[:, None]) & (adopt < 9999)
     active_after = np.unique(ry_res[ry_year > entry[ry_res]])
     flow = [["Researchers with at least one article in the corpus", nR],
-            ["Researchers whose mentions all predate the release year of the family named", no_eligible],
+            ["Researchers whose mentions all predate the observation-threshold year of the family named", no_eligible],
             ["Researchers with at least one eligible first mention", nR - no_eligible],
             ["Researchers active in at least one year after entry (contribute risk-set observations)", int(active_after.size)],
             ["Researchers in the risk set", int(df.rid.nunique())],

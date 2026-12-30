@@ -1,6 +1,6 @@
 step,count
 Researchers with at least one article in the corpus,1593340
-Researchers whose mentions all predate the release year of the family named,1939
+Researchers whose mentions all predate the observation-threshold year of the family named,1939
 Researchers with at least one eligible first mention,1591401
 Researchers active in at least one year after entry (contribute risk-set observations),371468
 Researchers in the risk set,371460
