@@ -1,0 +1,11 @@
+{
+ "n_articles": 537035,
+ "n_articles_epmc_covered": 100247,
+ "n_events[all first mentions 2020-2025]": 2059049,
+ "n_events[post-entry first mentions 2020-2025]": 339640,
+ "n_events[all first mentions 2018-2025]": 2112692,
+ "n_events[post-entry first mentions 2018-2025]": 343796,
+ "n_source_papers": 365444,
+ "assort_coauthor_tier": 0.5076984017747282,
+ "assort_citation_tier": 0.1042237976589846
+}
