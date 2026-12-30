@@ -1,0 +1,15 @@
+{
+ "n_articles": 537035,
+ "n_articles_epmc_covered": 100247,
+ "n_articles_use_covered": 100257,
+ "n_obs": 811096,
+ "n_adoptions": 35279,
+ "n_researchers_risk": 80722,
+ "base_rate_unexposed": 0.027366841317691813,
+ "share_coauthor_exposed": 0.10987478670835511,
+ "share_citation_exposed": 0.06989308293962737,
+ "share_C_from_noncollab": 0.9494267066502029,
+ "share_obs_prior_funding": 0.8511569530610433,
+ "share_zero_prior_coauthors": 0.06873662303845661,
+ "corr_E_C": 0.24957748544954492
+}

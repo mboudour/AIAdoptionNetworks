@@ -12,7 +12,8 @@ warnings.filterwarnings("ignore")
 
 IN = sys.argv[1] if len(sys.argv) > 1 else "."
 STAGE = os.environ.get("AAN_STAGE", "main"); SUBSET = os.environ.get("AAN_SUBSET", "all")
-OUT = "tables_rev2" + ("_epmc" if SUBSET == "epmc" else ""); CA = os.environ.get("AAN_CACHE", "cache")
+RULE = os.environ.get("AAN_RULE", "mention")   # in the use universe: mention (Dimensions full text) | use (classified use)
+OUT = "tables_rev2" + {"epmc": "_epmc", "use": "_use"}.get(SUBSET, "") + ("_rule_" + RULE if STAGE in ("main", "strat") and SUBSET == "use" else ""); CA = os.environ.get("AAN_CACHE", "cache")
 os.makedirs(OUT, exist_ok=True); os.makedirs(CA, exist_ok=True)
 FAMS = ["LSTM", "GPT", "XGBoost", "ResNet", "U-Net", "AlphaFold", "VGG", "ViT"]
 # first year in which a mention counts as adoption (public release of the named model or its code)
@@ -64,10 +65,20 @@ save(pd.DataFrame(rows, columns=["family", "full_text_any", "title_abstract", "e
 # together with their authorships and citation links (no unobserved article is coded as a non-mention).
 COVERED = PF_FT > 0
 S["n_articles"] = int(nP); S["n_articles_epmc_covered"] = int(COVERED.sum())
-if SUBSET == "epmc":
+# Use universe: corpus articles whose open-access JATS full text was harvested sentence by sentence (06_harvest_sentences.py)
+# and classified by 07_use_classifier.py; PF_USE marks a family where at least one sentence reports the study's own use of it.
+if SUBSET == "use":
+    U = np.load(os.environ.get("AAN_USE", f"{IN}/aan_use.npz"))
+    COVERED = np.zeros(nP, bool); COVERED[U["covered"]] = True
+    PF_USE = fmask(U["use_pub"], U["use_fam"]) & PF
+    PF_STRICT = fmask(U["strict_pub"], U["strict_fam"]) & PF
+    PF_SENT = PF_FT.copy()
+    S["n_articles_use_covered"] = int(COVERED.sum())
+if SUBSET in ("epmc", "use"):
     keep = COVERED[ap]; ap, ar, ao = ap[keep], ar[keep], ao[keep]
     keepc = COVERED[cs] & COVERED[cd]; cs, cd = cs[keepc], cd[keepc]
     PF = PF & np.where(COVERED, -1, 0)
+    if SUBSET == "use" and STAGE in ("main", "strat") and RULE == "use": PF = PF_USE
 ay = py[ap]
 key = ar.astype(np.int64) * 64 + (ay - 2000)
 ukey, inv = np.unique(key, return_inverse=True)
@@ -451,7 +462,12 @@ if STAGE == "strat":
     p("DONE strat")
 
 if STAGE == "defs":
-    if SUBSET == "epmc":
+    if SUBSET == "use":
+        DEFS = [("Dimensions full-text mention, harvested articles", PF, REL),
+                ("Europe PMC open-access full text, any mention", PF_SENT & np.where(COVERED, -1, 0), REL),
+                ("classified use of the model (rule-based)", PF_USE, REL),
+                ("classified use, strict rule (own agent named)", PF_STRICT, REL)]
+    elif SUBSET == "epmc":
         DEFS = [("Dimensions full-text mention, Europe PMC-covered articles", PF, REL),
                 ("Europe PMC open-access full text, any mention", PF_FT, REL),
                 ("Europe PMC open-access full text, Methods mention", PF_METH, REL)]
