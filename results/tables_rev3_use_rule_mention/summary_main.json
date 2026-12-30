@@ -1,0 +1,18 @@
+{
+ "institutions_split_by_old_rule": 4,
+ "researchers_in_split_institutions": 957,
+ "n_articles": 537035,
+ "n_articles_epmc_covered": 100247,
+ "n_articles_use_covered": 100257,
+ "n_obs": 717385,
+ "n_adoptions": 60809,
+ "n_researchers_risk": 80720,
+ "base_rate_unexposed": 0.06198200395210139,
+ "share_coauthor_exposed": 0.17487262766854617,
+ "share_citation_exposed": 0.08474668413752727,
+ "share_C_from_noncollab": 0.9506053029804592,
+ "share_obs_prior_funding": 0.8531248910975279,
+ "share_zero_prior_coauthors": 0.07075837939181889,
+ "corr_E_C": 0.20961481613282373,
+ "share_obs_incidence_bin_differs": 0.0024115363438042335
+}

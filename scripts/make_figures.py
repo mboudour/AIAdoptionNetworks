@@ -1,6 +1,6 @@
 """Draws Figs. 1-6 of the manuscript from the tables written by aan_revision2.py and aan_shuffle_rev2.py.
 python make_figures.py <results_dir> [out_dir]
-<results_dir> must contain tables_rev2/, tables_rev2_epmc/ and tables_rev2_use/."""
+<results_dir> must contain tables_rev3/, tables_rev3_epmc/, tables_rev3_use/ and tables_rev2/t_shuffle_stratified.csv."""
 import sys, os, json
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt, networkx as nx
 
 RD = sys.argv[1] if len(sys.argv) > 1 else "."; OUT = sys.argv[2] if len(sys.argv) > 2 else "."
 os.makedirs(OUT, exist_ok=True)
-T = os.path.join(RD, "tables_rev2") + "/"; TE = os.path.join(RD, "tables_rev2_epmc") + "/"; TU = os.path.join(RD, "tables_rev2_use") + "/"
+T = os.path.join(RD, "tables_rev3") + "/"; TE = os.path.join(RD, "tables_rev3_epmc") + "/"; TU = os.path.join(RD, "tables_rev3_use") + "/"; T2 = os.path.join(RD, "tables_rev2") + "/"
 FAMS = ["LSTM", "GPT", "XGBoost", "ResNet", "U-Net", "AlphaFold", "VGG", "ViT"]
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7, "xtick.labelsize": 6.5,
                      "ytick.labelsize": 6.5, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
@@ -18,7 +18,7 @@ def save(fig, name): fig.savefig(os.path.join(OUT, name)); plt.close(fig); print
 S = json.load(open(T + "summary_strat.json"))
 
 # Fig. 1: coauthor exposure, placebo and permutation benchmarks
-t1 = pd.read_csv(T + "t1_contagion.csv"); ss = pd.read_csv(T + "t_shuffle_stratified.csv"); sf = pd.read_csv(T + "t_shuffle_feasible.csv")
+t1 = pd.read_csv(T + "t1_contagion.csv"); ss = pd.read_csv(T2 + "t_shuffle_stratified.csv"); sf = pd.read_csv(T + "t_shuffle_feasible.csv")
 obs = ss[ss.kind == "observed"].iloc[0]; ps = ss[ss.kind == "permuted"]; pfz = sf[sf.kind == "permuted"]
 def g(model, term, col="estimate"): return t1[(t1.model == model) & (t1.term == term)][col].values[0]
 fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.8), layout="constrained", gridspec_kw={"width_ratios": [1.5, 1]})
@@ -34,7 +34,7 @@ ax.legend(loc="upper left", fontsize=6.2); ax.margins(x=0.08); letter(ax, "a", -
 ax = axs[1]; rng = np.random.default_rng(1)
 for j, b in enumerate(["E1", "E2", "E3"]):
     ax.scatter(np.full(len(ps), j - 0.12) + rng.uniform(-0.06, 0.06, len(ps)), ps[b] * 100, s=3, color="#9a9a9a", alpha=0.5, lw=0, label="Stratified (999)" if j == 0 else None)
-    ax.scatter(np.full(len(pfz), j + 0.12) + rng.uniform(-0.06, 0.06, len(pfz)), pfz[b] * 100, s=3, color="#d17a22", alpha=0.5, lw=0, marker="s", label="Feasible dates (999)" if j == 0 else None)
+    ax.scatter(np.full(len(pfz), j + 0.12) + rng.uniform(-0.06, 0.06, len(pfz)), pfz[b] * 100, s=3, color="#d17a22", alpha=0.5, lw=0, marker="s", label="Feasible-date chain (999)" if j == 0 else None)
     ax.scatter([j], [obs[b] * 100], s=28, color="#1f4e9a", zorder=3, label="Observed" if j == 0 else None)
 ax.set_xticks(range(3), ["1", "2", "3+"]); ax.set_xlabel("Adopting coauthors before the year"); ax.set_ylabel("Coauthor coefficient (pp)")
 ax.set_ylim(0, 14); ax.legend(loc="upper left", fontsize=6.2, markerscale=2); ax.margins(x=0.15); letter(ax, "b", -0.2)
@@ -48,7 +48,7 @@ for i in range(8):
     for j in range(8):
         ax.text(j, i, f"{X[i, j]:.3f}".replace("0.", ".").replace("-.", "\u2212."), ha="center", va="center", fontsize=5.5, color="white" if abs(X[i, j]) > 0.055 else "black")
 ax.set_xticks(range(8), FAMS, rotation=45, ha="right"); ax.set_yticks(range(8), FAMS)
-ax.set_xlabel("Exposure: coauthors who used"); ax.set_ylabel("Family first mentioned")
+ax.set_xlabel("Exposure: coauthors who mentioned"); ax.set_ylabel("Family first mentioned")
 for s in ax.spines.values(): s.set_visible(False)
 cb = fig.colorbar(im, ax=ax, shrink=0.8, ticks=[-0.08, -0.04, 0, 0.04, 0.08]); cb.set_label("Coefficient on log(1 + exposure)", fontsize=6.5); cb.ax.tick_params(labelsize=6)
 save(fig, "fig2_cross_family.png")
@@ -59,7 +59,7 @@ E3 = ch[ch.term == "E3"].set_index("family"); C3 = ch[ch.term == "C3"].set_index
 order = (E3.estimate / C3.estimate).sort_values().index.tolist()
 fig, ax = plt.subplots(figsize=(3.5, 3.0), layout="constrained"); yv = np.arange(len(order))
 ax.errorbar(E3.loc[order, "estimate"] * 100, yv + 0.12, xerr=1.96 * E3.loc[order, "se"] * 100, fmt="o", color="#1f4e9a", ms=4, lw=1, label="3+ adopting coauthors")
-ax.errorbar(C3.loc[order, "estimate"] * 100, yv - 0.12, xerr=1.96 * C3.loc[order, "se"] * 100, fmt="s", color="#d17a22", ms=4, lw=1, label="3+ cited adopting papers")
+ax.errorbar(C3.loc[order, "estimate"] * 100, yv - 0.12, xerr=1.96 * C3.loc[order, "se"] * 100, fmt="s", color="#d17a22", ms=4, lw=1, label="3+ cited adopting articles")
 ax.set_yticks(yv, [f + (" *" if D3.loc[f, "p_holm"] < 0.05 else "") for f in order]); ax.set_xlabel("Change in probability of first mention (pp)"); ax.set_xlim(0, 22)
 ax.xaxis.grid(True, color="#e5e5e5", lw=0.5); ax.set_axisbelow(True)
 fig.legend(loc="outside lower center", ncols=2, fontsize=6.5)
@@ -112,10 +112,10 @@ du = pd.read_csv(TU + "t_definitions.csv"); d = pd.concat([pd.read_csv(T + "t_de
 labs = {"main (full-text mention)": "Full text (main)", "release dates: AlphaFold2 2021, ChatGPT 2022": "Full text, later release years", "title or abstract mention": "Title or abstract",
         "Dimensions full-text mention, Europe PMC-covered articles": "Full text (Dimensions)", "Europe PMC open-access full text, any mention": "Full text (Europe PMC)",
         "Europe PMC open-access full text, Methods mention": "Methods section (Europe PMC)",
-        "classified use of the model (rule-based)": "Use sentence (classified)", "classified use, strict rule (own agent named)": "Use sentence, own agent named"}
+        "classified use of the model (rule-based)": "Rule-classified use report", "classified use, strict rule (own agent named)": "Use report, own agent named"}
 defs = list(labs); base = {k: d[(d.definition == k) & (d.term == "E1")].base_rate_unexposed.values[0] for k in defs}
 fig, ax = plt.subplots(figsize=(3.5, 4.6), layout="constrained"); yv = np.array([9.6, 8.6, 7.6, 5.2, 4.2, 3.2, 0.8, -0.2])
-for t, lab, colr, mk, off in [("E3", "3+ adopting coauthors", "#1f4e9a", "o", 0.2), ("C3", "3+ cited adopting papers", "#d17a22", "s", 0.0), ("F3", "3+ later-adopting coauthors", "#8a8a8a", "x", -0.2)]:
+for t, lab, colr, mk, off in [("E3", "3+ adopting coauthors", "#1f4e9a", "o", 0.2), ("C3", "3+ cited adopting articles", "#d17a22", "s", 0.0), ("F3", "3+ later-adopting coauthors", "#8a8a8a", "x", -0.2)]:
     e = np.array([d[(d.definition == k) & (d.term == t)].estimate.values[0] for k in defs]) * 100; s = np.array([d[(d.definition == k) & (d.term == t)].se.values[0] for k in defs]) * 100
     ax.errorbar(e, yv + off, xerr=1.96 * s, fmt=mk, color=colr, ms=3.5, lw=0.9, label=lab)
 ax.set_yticks(yv, [labs[k] for k in defs], fontsize=6.5); ax.axvline(0, color="#6B6B6B", lw=0.6)

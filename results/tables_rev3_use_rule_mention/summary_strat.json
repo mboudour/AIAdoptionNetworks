@@ -1,0 +1,18 @@
+{
+ "institutions_split_by_old_rule": 4,
+ "researchers_in_split_institutions": 957,
+ "n_articles": 537035,
+ "n_articles_epmc_covered": 100247,
+ "n_articles_use_covered": 100257,
+ "n_events[all first mentions 2020-2025]": 616609,
+ "n_events[post-entry first mentions 2020-2025]": 58388,
+ "n_events[all first mentions 2018-2025]": 625781,
+ "n_events[post-entry first mentions 2018-2025]": 58507,
+ "citation_rows_input": 71928,
+ "citation_articles_input": 57425,
+ "citation_rows_common": 71608,
+ "citation_articles_common": 57234,
+ "n_source_papers": 71928,
+ "assort_coauthor_tier": 0.5109335565913273,
+ "assort_citation_tier": 0.09592596166180095
+}

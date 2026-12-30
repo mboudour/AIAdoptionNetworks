@@ -1,0 +1,19 @@
+step,count
+Researchers with at least one article in the corpus,1593340
+Researchers whose mentions all predate the release year of the family named,1089998
+Researchers with at least one eligible first mention,503342
+Researchers active in at least one year after entry (contribute risk-set observations),80722
+Researchers in the risk set,80720
+"Researcher-family first mentions, all",675831
+  in the entry year (not risk-set events),615022
+  after the entry year (risk-set events),60809
+Risk-set observations (researcher-family-years),717385
+First mentions in the risk set,60809
+  LSTM: observations / first mentions,85704 / 6981
+  GPT: observations / first mentions,98311 / 12882
+  XGBoost: observations / first mentions,79643 / 10340
+  ResNet: observations / first mentions,86603 / 7854
+  U-Net: observations / first mentions,85710 / 6982
+  AlphaFold: observations / first mentions,75950 / 5552
+  VGG: observations / first mentions,99698 / 4107
+  ViT: observations / first mentions,105766 / 6111

@@ -6,10 +6,8 @@ from pathlib import Path
 WD = Path(__file__).resolve().parents[1]
 RAW, UP, PART = WD/"data"/"raw", WD/"data"/"upload", WD/"data"/"sent_parts"
 PART.mkdir(parents=True, exist_ok=True)
-FAM = {"LSTM": ["LSTM", "long short-term memory"], "GPT": ["ChatGPT", "GPT-3", "GPT-3.5", "GPT-4"], "XGBoost": ["XGBoost"],
-       "ResNet": ["ResNet"], "U-Net": ["U-Net"], "AlphaFold": ["AlphaFold", "AlphaFold2"], "VGG": ["VGG16", "VGG19", "VGGNet"],
-       "ViT": ["vision transformer"]}
-PAT = {f: re.compile(r"(?<![A-Za-z0-9])(" + "|".join(re.escape(t) for t in ts) + r")", re.I) for f, ts in FAM.items()}
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from aan_terms import FAM, PAT          # variant dictionary shared with 07_use_classifier.py
 pos = {}
 with gzip.open(WD/"data"/"pub_index.csv.gz", "rt") as f:
     r = csv.reader(f); next(r)

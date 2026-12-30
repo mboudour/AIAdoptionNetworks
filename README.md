@@ -49,3 +49,12 @@ Python 3.12 with numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, statsmodels 0.15.0, py
 - `scripts/06_harvest_sentences.py` maps corpus DOIs to PubMed Central, fetches open-access JATS full texts and extracts every sentence naming a model family.
 - `scripts/07_use_classifier.py` classifies those sentences with fixed lexical rules (use, strict use, comparison) and writes `aan_use.npz`.
 - `AAN_SUBSET=use python scripts/aan_revision2.py <inputs>` rebuilds the panel on the classified articles (`AAN_STAGE=defs` for the definitions table; `AAN_STAGE=main|strat` with `AAN_RULE=mention|use` for the full analysis on first mentions or first uses). Outputs: `results/tables_rev2_use*`.
+
+
+## Third revision
+
+- `scripts/aan_terms.py`: the variant dictionary shared by the sentence harvester (06) and the classifier (07).
+- `scripts/07_use_classifier.py`: rule-based use-report classifier (five patterns, negation, literature vetoes, strict own-agent rule, built-in test sentences).
+- `scripts/aan_revision3.py`: all analyses, with one institution-to-quartile map, citation exposure in distinct cited articles (incidence count as sensitivity), centred tie controls, citation models on a common sample clustered by article, channel support tables and the classifier check (`AAN_STAGE=useval AAN_SUBSET=use`). Outputs: `results/tables_rev3*`.
+- `scripts/aan_shuffle_rev3.py`: permutation benchmarks; the feasible-date chain pairs adopters within strata and writes diagnostics; `AAN_NOMASK=1` drops the same-year exclusion.
+- `scripts/make_ms_tables.py` and `scripts/make_figures.py`: the manuscript's tables and figures from the CSV outputs.
