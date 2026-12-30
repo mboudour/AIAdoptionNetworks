@@ -42,3 +42,10 @@ The `main` stage must run before `strat` and before the permutation scripts, bec
 ## Software
 
 Python 3.12 with numpy 2.5.3, pandas 3.0.5, scipy 1.18.1, statsmodels 0.15.0, pyfixest 0.70.1, matplotlib 3.11.2, networkx 3.7, pygraphviz 2.0.4 (Graphviz) and dimcli (harvesting only). See `requirements.txt`.
+
+
+## Use classification (third revision)
+
+- `scripts/06_harvest_sentences.py` maps corpus DOIs to PubMed Central, fetches open-access JATS full texts and extracts every sentence naming a model family.
+- `scripts/07_use_classifier.py` classifies those sentences with fixed lexical rules (use, strict use, comparison) and writes `aan_use.npz`.
+- `AAN_SUBSET=use python scripts/aan_revision2.py <inputs>` rebuilds the panel on the classified articles (`AAN_STAGE=defs` for the definitions table; `AAN_STAGE=main|strat` with `AAN_RULE=mention|use` for the full analysis on first mentions or first uses). Outputs: `results/tables_rev2_use*`.

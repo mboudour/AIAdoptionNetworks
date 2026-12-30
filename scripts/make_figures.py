@@ -1,6 +1,6 @@
 """Draws Figs. 1-6 of the manuscript from the tables written by aan_revision2.py and aan_shuffle_rev2.py.
 python make_figures.py <results_dir> [out_dir]
-<results_dir> must contain tables_rev2/ and tables_rev2_epmc/."""
+<results_dir> must contain tables_rev2/, tables_rev2_epmc/ and tables_rev2_use/."""
 import sys, os, json
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt, networkx as nx
 
 RD = sys.argv[1] if len(sys.argv) > 1 else "."; OUT = sys.argv[2] if len(sys.argv) > 2 else "."
 os.makedirs(OUT, exist_ok=True)
-T = os.path.join(RD, "tables_rev2") + "/"; TE = os.path.join(RD, "tables_rev2_epmc") + "/"
+T = os.path.join(RD, "tables_rev2") + "/"; TE = os.path.join(RD, "tables_rev2_epmc") + "/"; TU = os.path.join(RD, "tables_rev2_use") + "/"
 FAMS = ["LSTM", "GPT", "XGBoost", "ResNet", "U-Net", "AlphaFold", "VGG", "ViT"]
 plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "legend.fontsize": 7, "xtick.labelsize": 6.5,
                      "ytick.labelsize": 6.5, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
@@ -108,19 +108,20 @@ for ax, OE, sizes, directed, lab, ass in [(axs[0], OEc, nres, False, "a", S["ass
 save(fig, "fig5_quotient.png")
 
 # Fig. 6: alternative mention definitions
-d = pd.concat([pd.read_csv(T + "t_definitions.csv"), pd.read_csv(TE + "t_definitions.csv")])
+du = pd.read_csv(TU + "t_definitions.csv"); d = pd.concat([pd.read_csv(T + "t_definitions.csv"), pd.read_csv(TE + "t_definitions.csv"), du[du.definition.str.startswith("classified")]])
 labs = {"main (full-text mention)": "Full text (main)", "release dates: AlphaFold2 2021, ChatGPT 2022": "Full text, later release years", "title or abstract mention": "Title or abstract",
         "Dimensions full-text mention, Europe PMC-covered articles": "Full text (Dimensions)", "Europe PMC open-access full text, any mention": "Full text (Europe PMC)",
-        "Europe PMC open-access full text, Methods mention": "Methods section (Europe PMC)"}
+        "Europe PMC open-access full text, Methods mention": "Methods section (Europe PMC)",
+        "classified use of the model (rule-based)": "Use sentence (classified)", "classified use, strict rule (own agent named)": "Use sentence, own agent named"}
 defs = list(labs); base = {k: d[(d.definition == k) & (d.term == "E1")].base_rate_unexposed.values[0] for k in defs}
-fig, ax = plt.subplots(figsize=(3.5, 3.8), layout="constrained"); yv = np.array([7, 6, 5, 2.6, 1.6, 0.6])
+fig, ax = plt.subplots(figsize=(3.5, 4.6), layout="constrained"); yv = np.array([9.6, 8.6, 7.6, 5.2, 4.2, 3.2, 0.8, -0.2])
 for t, lab, colr, mk, off in [("E3", "3+ adopting coauthors", "#1f4e9a", "o", 0.2), ("C3", "3+ cited adopting papers", "#d17a22", "s", 0.0), ("F3", "3+ later-adopting coauthors", "#8a8a8a", "x", -0.2)]:
     e = np.array([d[(d.definition == k) & (d.term == t)].estimate.values[0] for k in defs]) * 100; s = np.array([d[(d.definition == k) & (d.term == t)].se.values[0] for k in defs]) * 100
     ax.errorbar(e, yv + off, xerr=1.96 * s, fmt=mk, color=colr, ms=3.5, lw=0.9, label=lab)
 ax.set_yticks(yv, [labs[k] for k in defs], fontsize=6.5); ax.axvline(0, color="#6B6B6B", lw=0.6)
 for k, yy in zip(defs, yv): ax.text(14.6, yy, f"{base[k] * 100:.1f}%", ha="left", va="center", fontsize=6.5, color="#6B6B6B")
-ax.text(14.6, 7.8, "base", ha="left", va="center", fontsize=6.5, color="#6B6B6B")
-ax.text(-0.8, 7.75, "Full corpus", ha="left", va="center", fontsize=6.5, style="italic"); ax.text(-0.8, 3.35, "Europe PMC universe", ha="left", va="center", fontsize=6.5, style="italic")
-ax.set_xlim(-1, 17); ax.set_ylim(0, 8.2); ax.set_xlabel("Change in probability of first mention (pp)")
+ax.text(14.6, 10.4, "base", ha="left", va="center", fontsize=6.5, color="#6B6B6B")
+for yy, tx in [(10.35, "Full corpus"), (5.95, "Europe PMC universe"), (1.55, "Classified full texts")]: ax.text(-0.8, yy, tx, ha="left", va="center", fontsize=6.5, style="italic")
+ax.set_xlim(-1, 17); ax.set_ylim(-0.8, 10.8); ax.set_xlabel("Change in probability of first mention (pp)")
 ax.xaxis.grid(True, color="#e5e5e5", lw=0.5); ax.set_axisbelow(True); fig.legend(loc="outside lower center", ncols=2, fontsize=6.5)
 save(fig, "fig6_definitions.png")
