@@ -1,6 +1,6 @@
 # AIAdoptionNetworks
 
-Code and derived tables for the paper *Collaborative and Bibliographic Exposure and First Mentions of AI Models across Science* (Moses Boudourides, Northwestern University).
+Code and derived tables for the paper *Coauthorship, Citation Exposure and Researchers' First Mentions of AI Models in Science* (Moses Boudourides, Northwestern University).
 
 The study follows first observed mentions of eight AI model families (LSTM, GPT, XGBoost, ResNet, U-Net, AlphaFold, VGG, Vision Transformer) in 537,035 articles without a computer-science classification (Dimensions, 2012–2025), and relates them to prior exposure through coauthors and through cited articles.
 
