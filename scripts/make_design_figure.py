@@ -19,15 +19,15 @@ ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 100); ax.set_ylim(0, 56); ax.axi
 
 def box(x, y, w, h, txt):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", fc="#EEF2F7", ec="#3A4A5E", lw=0.8))
-    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=7.2, linespacing=1.3)
+    ax.text(x + w / 2, y + h / 2, txt, ha="center", va="center", fontsize=6.9, linespacing=1.3)
 
-def arrow(x0, y0, x1, y1, color="#3A4A5E", ls="-"):
+def arrow(x0, y0, x1, y1, color="#3A4A5E", ls="-", shrink=3):
     ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=9, lw=0.9,
-                                 color=color, linestyle=ls, shrinkA=0, shrinkB=3))
+                                 color=color, linestyle=ls, shrinkA=0, shrinkB=shrink))
 
 ax.text(1, 54.5, "a", fontsize=10, fontweight="bold", va="top")
 ax.text(4, 54.3, "Sample construction", fontsize=9, va="top")
-bw, bh, by = 23, 11.5, 37
+bw, bh, by = 22, 11.5, 37
 xs = [1.5, 26, 50.5, 75]
 txts = ["Corpus\n537,035 articles, 2012–2025,\nno Information and Computing\nSciences code, naming ≥1 of\n8 model families (Dimensions)",
         "Researchers\n1,593,340 with Dimensions\nidentifiers; entry year = first\narticle in the corpus",
@@ -36,7 +36,7 @@ txts = ["Corpus\n537,035 articles, 2012–2025,\nno Information and Computing\nS
 for x, t in zip(xs, txts):
     box(x, by, bw, bh, t)
 for x in xs[:-1]:
-    arrow(x + bw + 0.3, by + bh / 2, x + bw + 1.3, by + bh / 2)
+    arrow(x + bw + 0.5, by + bh / 2, x + bw + 2.4, by + bh / 2, shrink=0)
 
 ax.text(1, 31.0, "b", fontsize=10, fontweight="bold", va="top")
 ax.text(4, 30.8, "Exposure and outcome for researcher i and family g", fontsize=9, va="top")
