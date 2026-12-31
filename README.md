@@ -21,7 +21,7 @@ The bibliographic records come from the Dimensions API and are licensed, so they
 | 7 | `scripts/07_use_classifier.py` | `aan_use.npz` (rule-classified use reports, strict use reports, comparisons) |
 | 8 | `scripts/aan_revision3.py` | all estimates, in `tables_rev3/`, `tables_rev3_epmc/`, `tables_rev3_use/`, `tables_rev3_use_rule_mention/`, `tables_rev3_use_rule_use/` |
 | 9 | `scripts/aan_shuffle_rev3.py` | permutation benchmarks and chain diagnostics, in `tables_rev3/` |
-| 10 | `scripts/make_ms_tables.py`, `scripts/make_figures.py` | the manuscript's tables (JSON) and Figs. 1–6 |
+| 10 | `scripts/make_ms_tables.py`, `scripts/make_figures.py`, `scripts/make_design_figure.py` | the manuscript's tables (JSON), the result figures and the study-design schematic |
 
 `scripts/aan_terms.py` holds the variant dictionary shared by steps 6 and 7.
 
@@ -48,13 +48,14 @@ python ../scripts/aan_shuffle_rev3.py INPUTS feasible 99 11 500 _chain3
 # manuscript tables and figures
 python ../scripts/make_ms_tables.py . ms INPUTS/aan_core.npz
 python ../scripts/make_figures.py . .
+python ../scripts/make_design_figure.py .
 ```
 
 The arguments of `aan_shuffle_rev3.py` are the scheme, the number of draws, the random seed, the burn-in rounds of the feasible chain and a tag added to the output name; without a seed the stratified scheme uses 20261230 and the feasible chain 20261231. The main stage needs about 7 GB of memory; the permutation runs take one to two hours each on two cores. The released feasible-chain outputs were computed from a panel file identical, in every column the script uses, to the one the main stage writes (`results/tables_rev3/panel_equivalence.txt`).
 
 ## Results
 
-The `results/tables_rev3*` folders hold every estimate reported in the paper (one CSV per table or analysis, with coefficients, standard errors, p-values and sample sizes), `results/use_classifier/` the classifier summaries, and `results/` Figs. 1–6 as drawn by `make_figures.py`. Scripts and tables of earlier versions of the analysis are kept in `legacy/` and are not used by the pipeline above.
+The `results/tables_rev3*` folders hold every estimate reported in the paper (one CSV per table or analysis, with coefficients, standard errors, p-values and sample sizes), `results/use_classifier/` the classifier summaries, and `results/` the figures. In the Scientometrics version of the paper the files map to figure numbers as follows: `fig0_design.png` Fig. 1, `fig1_contagion.png` Fig. 2, `fig2_cross_family.png` Fig. 3, `fig6_definitions.png` Fig. 4, `fig3_channels.png` Fig. 5, `fig4_stratification.png` Fig. 6, `fig5_quotient.png` Fig. 7. Scripts and tables of earlier versions of the analysis are kept in `legacy/` and are not used by the pipeline above.
 
 ## Software
 
